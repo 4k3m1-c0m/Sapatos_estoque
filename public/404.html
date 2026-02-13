@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 404 - Produto Não Encontrado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3e2723 0%, #2e1f1b 50%, #1b1412 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            animation: float 12s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(-30px); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+            max-width: 600px;
+        }
+
+       .error-code {
+    font-size: 8em;
+    font-weight: bold;
+    color: #ffd700; /* cor sólida como fallback */
+    background: linear-gradient(45deg, #d4af37, #b8860b, #ffd700);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    animation: glitch 3s infinite;
+}
+
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .broken-shoe {
+            font-size: 5em;
+            animation: shake 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .message {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.3em;
+            margin: 25px 0;
+            line-height: 1.6;
+        }
+
+    
+        .box {
+            width: 70px;
+            height: 50px;
+            background: linear-gradient(145deg, #5d4037, #3e2723);
+            border-radius: 6px;
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            position: relative;
+            animation: boxMove 2s ease-in-out infinite;
+        }
+
+        .box::before {
+            content: '👟';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5em;
+        }
+
+        .box:nth-child(1) { animation-delay: 0s; }
+        .box:nth-child(2) { animation-delay: 0.2s; }
+        .box:nth-child(3) { animation-delay: 0.4s; }
+        .box:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes boxMove {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(15px); opacity: 0.7; }
+        }
+
+        .btn-home {
+            display: inline-block;
+            padding: 15px 40px;
+            margin-top: 30px;
+            background: linear-gradient(135deg, #b8860b 0%, #d4af37 100%);
+            color: #1b1412;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 12 + 's';
+        particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        document.body.appendChild(particle);
+    }
+</script>
+
+<div class="container">
+    <div class="broken-shoe">👟💔</div>
+    <div class="error-code">404</div>
+    <h1>Produto Não Encontrado</h1>
+    
+    <p class="message">
+        Ops! Parece que este sapato saiu de linha<br>
+        ou não está disponível no momento.
+    </p>
+
+
+
+    <a href="/" class="btn-home">Voltar para a Loja</a>
+    
+    <p class="subtitle">Erro 404: Este modelo não está mais na vitrine</p>
+</div>
+
+</body>
+</html>
